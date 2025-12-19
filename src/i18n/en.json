@@ -1,0 +1,37 @@
+{
+  "APP.TITLE": "Horse Racing Sim",
+  "APP.SUBTITLE": "Live Dashboard",
+
+  "CONTROLS.GENERATE": "Generate Program",
+  "CONTROLS.START": "Start Race",
+  "CONTROLS.PAUSE": "Pause",
+  "CONTROLS.RESUME": "Resume",
+  "CONTROLS.RESET": "Reset",
+  "CONTROLS.LANG_TOGGLE": "TR / EN",
+
+  "HORSES.TITLE": "Competitors",
+  "HORSES.LOADING": "Loading...",
+  "HORSES.ERROR": "Error loading horses",
+  "HORSES.ACTIVE": "Active",
+  "HORSES.NAME": "Horse Name",
+  "HORSES.CONDITION": "Cond.",
+  "HORSES.SILK": "Silk",
+
+  "PROGRAM.TITLE": "Race Program",
+  "PROGRAM.EMPTY": "Click Generate to create program",
+  "PROGRAM.POS": "Pos",
+  "PROGRAM.HORSE": "Horse",
+
+  "RESULTS.TITLE": "Live Results",
+  "RESULTS.EMPTY": "No results yet",
+  "RESULTS.FINISHED": "Finished",
+  "RESULTS.PENDING": "Pending",
+  "RESULTS.NUMBER": "#",
+  "RESULTS.LAP": "Lap",
+
+  "RACE.NO_ACTIVE": "No active race",
+  "RACE.FINISH_LINE": "FINISH LINE",
+  "RACE.CURRENT_LAP": "Current Lap",
+  "RACE.DISTANCE": "Distance",
+  "RACE.METERS": "m"
+}

@@ -1,0 +1,37 @@
+{
+  "APP.TITLE": "At Yarışı Sim",
+  "APP.SUBTITLE": "Canlı Panel",
+
+  "CONTROLS.GENERATE": "Program Oluştur",
+  "CONTROLS.START": "Yarışı Başlat",
+  "CONTROLS.PAUSE": "Duraklat",
+  "CONTROLS.RESUME": "Devam",
+  "CONTROLS.RESET": "Sıfırla",
+  "CONTROLS.LANG_TOGGLE": "TR / EN",
+
+  "HORSES.TITLE": "Yarışmacılar",
+  "HORSES.LOADING": "Yükleniyor...",
+  "HORSES.ERROR": "Atlar yüklenemedi",
+  "HORSES.ACTIVE": "Aktif",
+  "HORSES.NAME": "At Adı",
+  "HORSES.CONDITION": "Form",
+  "HORSES.SILK": "Renk",
+
+  "PROGRAM.TITLE": "Yarış Programı",
+  "PROGRAM.EMPTY": "Program oluşturmak için Generate'a tıklayın",
+  "PROGRAM.POS": "Sıra",
+  "PROGRAM.HORSE": "At",
+
+  "RESULTS.TITLE": "Canlı Sonuçlar",
+  "RESULTS.EMPTY": "Henüz sonuç yok",
+  "RESULTS.FINISHED": "Biten",
+  "RESULTS.PENDING": "Bekliyor",
+  "RESULTS.NUMBER": "#",
+  "RESULTS.LAP": "Tur",
+
+  "RACE.NO_ACTIVE": "Aktif yarış yok",
+  "RACE.FINISH_LINE": "FINISH LINE",
+  "RACE.CURRENT_LAP": "Geçerli Tur",
+  "RACE.DISTANCE": "Mesafe",
+  "RACE.METERS": "m"
+}

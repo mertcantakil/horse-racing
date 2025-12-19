@@ -1,0 +1,44 @@
+import { HorseListPanel } from './components/HorseListPanel';
+import { ProgramPanel } from './components/ProgramPanel';
+import { RaceTrack } from './components/RaceTrack';
+import { Controls } from './components/Controls';
+import { ResultsPanel } from './components/ResultsPanel';
+import { useTranslation } from './i18n/useTranslation';
+
+function App() {
+  const { t } = useTranslation();
+
+  return (
+    <div className="bg-page text-text-main font-sans h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white">
+      <header className="h-16 bg-surface/80 backdrop-blur-md border-b border-surface-highlight flex items-center justify-between px-6 shadow-lg z-20 shrink-0">
+        <div className="flex items-center gap-4">
+          <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-2 rounded-lg shadow-glow-sm">
+            <i className="fa-solid fa-horse-head text-lg"></i>
+          </div>
+          <div>
+            <h1 className="text-lg font-bold tracking-tight text-white">{t('APP.TITLE')}</h1>
+            <p className="text-[10px] text-text-muted uppercase tracking-wider font-semibold">
+              {t('APP.SUBTITLE')}
+            </p>
+          </div>
+        </div>
+        <Controls />
+      </header>
+      <main className="flex-1 p-4 lg:p-6 grid grid-cols-12 gap-6 min-h-0 bg-page relative">
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.03] pointer-events-none"></div>
+        <aside className="col-span-12 lg:col-span-3 flex flex-col gap-4 min-h-0 h-full">
+          <HorseListPanel />
+        </aside>
+        <RaceTrack />
+        <aside className="col-span-12 lg:col-span-4 flex flex-col h-full min-h-0 gap-6">
+          <div className="flex-1 grid grid-cols-2 gap-4 h-full overflow-hidden">
+            <ProgramPanel />
+            <ResultsPanel />
+          </div>
+        </aside>
+      </main>
+    </div>
+  );
+}
+
+export default App;
