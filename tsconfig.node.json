@@ -12,6 +12,6 @@
     "vite.config.ts",
     "src/api/**/*.ts",
     "src/shared/**/*.ts"
-  ]
+, "src/mocks/mockData.ts"  ]
 }
 

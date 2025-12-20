@@ -7,6 +7,8 @@ import {
 } from '../api/client';
 import { RaceSimulation } from '../engine/raceSimulation';
 
+let countdownIntervalId: ReturnType<typeof setInterval> | null = null;
+
 interface RaceStore {
   // State
   horses: Horse[];
@@ -18,16 +20,18 @@ interface RaceStore {
   simulation: RaceSimulation | null;
   loading: boolean;
   error: string | null;
+  countdown: number | null; // Countdown between rounds (5, 4, 3, 2, 1, null)
 
   // Actions
-  fetchHorses: (seed?: number) => Promise<void>;
-  generateProgramAction: (seed?: number) => Promise<void>;
+  fetchHorses: () => Promise<void>;
+  generateProgramAction: () => Promise<void>;
   startRace: () => void;
   pauseRace: () => void;
   resumeRace: () => void;
   resetRace: () => void;
   updatePositions: (positions: Record<number, number>) => void;
   finishRound: (finishOrder: FinishOrder[]) => void;
+  startCountdown: () => void;
 }
 
 export const useRaceStore = create<RaceStore>((set, get) => ({
@@ -40,8 +44,9 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
   simulation: null,
   loading: false,
   error: null,
+  countdown: null,
 
-  fetchHorses: async (seed?: number) => {
+  fetchHorses: async () => {
     const { loading, horses } = get();
     // Skip if already loading or horses are present
     if (loading || horses.length > 0) {
@@ -55,7 +60,7 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
     console.log('fetchHorses: Starting fetch...');
     set({ loading: true, error: null });
     try {
-      const fetchedHorses = await apiFetchHorses(seed);
+      const fetchedHorses = await apiFetchHorses();
       console.log('fetchHorses: Success', { count: fetchedHorses.length });
       set({ horses: fetchedHorses, loading: false });
     } catch (error) {
@@ -67,7 +72,7 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
     }
   },
 
-  generateProgramAction: async (seed?: number) => {
+  generateProgramAction: async () => {
     const state = get();
 
     // Skip if already loading
@@ -88,7 +93,7 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
       console.log('generateProgramAction: Fetching horses first...');
       set({ loading: true, error: null });
       try {
-        const fetchedHorses = await apiFetchHorses(seed);
+        const fetchedHorses = await apiFetchHorses();
         horses = fetchedHorses;
         set({ horses, loading: false });
         console.log('generateProgramAction: Horses fetched', { count: horses.length });
@@ -113,7 +118,7 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
     set({ loading: true, error: null });
     try {
       const horseIds = horses.map((h) => h.id);
-      const rounds = await apiGenerateProgram({ horseIds, seed });
+      const rounds = await apiGenerateProgram({ horseIds });
       console.log('generateProgramAction: Program generated', { roundsCount: rounds.length });
       set({
         program: rounds,
@@ -208,12 +213,18 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
     if (simulation) {
       simulation.stop();
     }
+    // Clear countdown interval
+    if (countdownIntervalId !== null) {
+      clearInterval(countdownIntervalId);
+      countdownIntervalId = null;
+    }
     set({
       raceStatus: 'idle',
       currentRoundIndex: -1,
       positions: {},
       results: {},
       simulation: null,
+      countdown: null,
     });
   },
 
@@ -287,19 +298,58 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
     // Check if race is complete and there are more rounds
     if (isFinalFinish) {
       if (currentRoundIndex < program.length - 1) {
-        // Auto-start next round after a short delay
-        setTimeout(() => {
-          const { raceStatus: currentStatus, currentRoundIndex: currentIdx } = get();
-          // Sadece idle durumundaysa devam et
-          if (currentStatus === 'idle' && currentIdx === currentRoundIndex) {
-            set({ currentRoundIndex: currentRoundIndex + 1, positions: {} });
-            get().startRace();
-          }
-        }, 2000);
+        // Start countdown for next round
+        get().startCountdown();
       } else {
         // All rounds finished
         set({ raceStatus: 'finished' });
       }
     }
   },
+
+  startCountdown: () => {
+    // Clear any existing countdown
+    if (countdownIntervalId !== null) {
+      clearInterval(countdownIntervalId);
+      countdownIntervalId = null;
+    }
+
+    set({ countdown: 5 });
+    
+    // Start countdown interval
+    countdownIntervalId = setInterval(() => {
+      const { countdown: currentCountdown, raceStatus, currentRoundIndex, program } = get();
+      
+      if (currentCountdown === null || currentCountdown <= 0) {
+        if (countdownIntervalId !== null) {
+          clearInterval(countdownIntervalId);
+          countdownIntervalId = null;
+        }
+        return;
+      }
+
+      if (currentCountdown === 1) {
+        // Countdown finished, start next round
+        if (countdownIntervalId !== null) {
+          clearInterval(countdownIntervalId);
+          countdownIntervalId = null;
+        }
+        const { raceStatus: currentStatus, currentRoundIndex: currentIdx } = get();
+        if (currentStatus === 'idle' && currentIdx === currentRoundIndex && currentRoundIndex < program.length - 1) {
+          set({ 
+            countdown: null,
+            currentRoundIndex: currentRoundIndex + 1, 
+            positions: {} 
+          });
+          get().startRace();
+        } else {
+          set({ countdown: null });
+        }
+      } else {
+        // Decrement countdown
+        set({ countdown: currentCountdown - 1 });
+      }
+    }, 1000);
+  },
+
 }));

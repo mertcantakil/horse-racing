@@ -1,5 +1,5 @@
 import { useTranslation } from '../../../i18n/useTranslation';
-import { getResultsColor } from '../../../shared/constants/colors';
+import { getResultsColor } from '../../../shared/utils/colors';
 import type { Round, FinishOrder } from '../../../shared/models/schemas';
 
 interface ResultCardProps {

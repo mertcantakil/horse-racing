@@ -1,5 +1,5 @@
 // Round color palettes for program panel
-export const PROGRAM_ROUND_COLORS = [
+const PROGRAM_ROUND_COLORS = [
   {
     bg: 'bg-blue-500',
     text: 'text-blue-200',
@@ -45,7 +45,7 @@ export const PROGRAM_ROUND_COLORS = [
 ] as const;
 
 // Results panel color palette
-export const RESULTS_COLORS = {
+const RESULTS_COLORS = {
   bg: 'bg-emerald-500',
   bgLight: 'bg-emerald-500/10',
   border: 'border-emerald-500/20',

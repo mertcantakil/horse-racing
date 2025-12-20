@@ -1,6 +1,6 @@
 {
-  "APP.TITLE": "Horse Racing Sim",
-  "APP.SUBTITLE": "Live Dashboard",
+  "APP.TITLE": "Horse Racing",
+  "APP.SUBTITLE": "Takılbet",
 
   "CONTROLS.GENERATE": "Generate Program",
   "CONTROLS.START": "Start Race",
@@ -33,5 +33,6 @@
   "RACE.FINISH_LINE": "FINISH LINE",
   "RACE.CURRENT_LAP": "Current Lap",
   "RACE.DISTANCE": "Distance",
-  "RACE.METERS": "m"
+  "RACE.METERS": "m",
+  "RACE.NEXT_ROUND": "Next Round Starting"
 }

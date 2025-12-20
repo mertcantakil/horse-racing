@@ -1,16 +1,12 @@
 import type { Horse, Round, GenerateProgramRequest } from '../shared/models/schemas';
-import { SeededRandom } from '../shared/utils/random';
 import { COLOR_POOL, HORSE_NAMES } from '../shared/constants/horses';
 import { RACE_DISTANCES, RACE_CONFIG } from '../shared/constants/race';
 
-export function generateHorses(seed?: number): Horse[] {
-  const random =
-    seed !== undefined
-      ? new SeededRandom(seed)
-      : {
-          next: () => Math.random(),
-          nextInt: (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min,
-        };
+export function generateHorses(): Horse[] {
+  const random = {
+    next: () => Math.random(),
+    nextInt: (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min,
+  };
 
   const usedColors = new Set<string>();
   const usedNames = new Set<string>();
@@ -46,14 +42,11 @@ export function generateHorses(seed?: number): Horse[] {
   return horses;
 }
 
-export function generateProgram(horseIds: number[], allHorses: Horse[], seed?: number): Round[] {
-  const random =
-    seed !== undefined
-      ? new SeededRandom(seed)
-      : {
-          next: () => Math.random(),
-          nextInt: (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min,
-        };
+export function generateProgram(horseIds: number[], allHorses: Horse[]): Round[] {
+  const random = {
+    next: () => Math.random(),
+    nextInt: (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min,
+  };
 
   const rounds: Round[] = [];
 
@@ -82,17 +75,17 @@ export function generateProgram(horseIds: number[], allHorses: Horse[], seed?: n
 }
 
 // Mock API functions
-export async function mockFetchHorses(seed?: number): Promise<Horse[]> {
+export async function mockFetchHorses(): Promise<Horse[]> {
   // Simulate network delay
   await new Promise((resolve) => setTimeout(resolve, 300));
-  return generateHorses(seed);
+  return generateHorses();
 }
 
 export async function mockGenerateProgram(request: GenerateProgramRequest): Promise<Round[]> {
   // Simulate network delay
   await new Promise((resolve) => setTimeout(resolve, 500));
 
-  const { horseIds, seed } = request;
-  const horses = generateHorses(seed);
-  return generateProgram(horseIds, horses, seed);
+  const { horseIds } = request;
+  const horses = generateHorses();
+  return generateProgram(horseIds, horses);
 }

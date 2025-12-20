@@ -33,5 +33,6 @@
   "RACE.FINISH_LINE": "FINISH LINE",
   "RACE.CURRENT_LAP": "Geçerli Tur",
   "RACE.DISTANCE": "Mesafe",
-  "RACE.METERS": "m"
+  "RACE.METERS": "m",
+  "RACE.NEXT_ROUND": "Sonraki Tur Başlıyor"
 }

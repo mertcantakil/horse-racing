@@ -1,5 +1,5 @@
 import { useTranslation } from '../../../i18n/useTranslation';
-import { getProgramRoundColor } from '../../../shared/constants/colors';
+import { getProgramRoundColor } from '../../../shared/utils/colors';
 import type { Horse } from '../../../shared/models/schemas';
 
 interface RoundTableProps {

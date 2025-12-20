@@ -1,6 +1,6 @@
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { Round } from '../../../shared/models/schemas';
-import { getProgramRoundColor } from '../../../shared/constants/colors';
+import { getProgramRoundColor } from '../../../shared/utils/colors';
 
 interface RoundCardProps {
   round: Round;

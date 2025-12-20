@@ -1,7 +1,7 @@
 import type { Horse, Round, GenerateProgramRequest } from '../shared/models/schemas';
 
 const API_BASE = '/api';
-const FETCH_TIMEOUT = 10000; // 10 seconds
+const FETCH_TIMEOUT = 10 * 1000;
 
 function fetchWithTimeout(
   url: string,
@@ -16,11 +16,12 @@ function fetchWithTimeout(
   ]);
 }
 
-export async function fetchHorses(seed?: number): Promise<Horse[]> {
-  const url = new URL(`${API_BASE}/horses`, window.location.origin);
-  if (seed !== undefined) {
-    url.searchParams.set('seed', seed.toString());
-  }
+export async function fetchHorses(): Promise<Horse[]> {
+  const baseUrl =
+    typeof globalThis !== 'undefined' && 'location' in globalThis
+      ? (globalThis as unknown as { location: { origin: string } }).location.origin
+      : 'http://localhost:3000';
+  const url = new URL(`${API_BASE}/horses`, baseUrl);
 
   console.log('API: Fetching horses from', url.toString());
 
@@ -31,7 +32,7 @@ export async function fetchHorses(seed?: number): Promise<Horse[]> {
       throw new Error(`Failed to fetch horses: ${response.statusText}`);
     }
 
-    const data = await response.json();
+    const data = (await response.json()) as Horse[];
     console.log('API: Horses fetched successfully', { count: data.length });
     return data;
   } catch (error) {
@@ -41,8 +42,14 @@ export async function fetchHorses(seed?: number): Promise<Horse[]> {
 }
 
 export async function generateProgram(request: GenerateProgramRequest): Promise<Round[]> {
+  const baseUrl =
+    typeof globalThis !== 'undefined' && 'location' in globalThis
+      ? (globalThis as unknown as { location: { origin: string } }).location.origin
+      : 'http://localhost:3000';
+  const url = `${baseUrl}${API_BASE}/program`;
+
   try {
-    const response = await fetchWithTimeout(`${API_BASE}/program`, {
+    const response = await fetchWithTimeout(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -54,7 +61,7 @@ export async function generateProgram(request: GenerateProgramRequest): Promise<
       throw new Error(`Failed to generate program: ${response.statusText}`);
     }
 
-    const data = await response.json();
+    const data = (await response.json()) as Round[];
     console.log('API: Program generated successfully', { roundsCount: data.length });
     return data;
   } catch (error) {

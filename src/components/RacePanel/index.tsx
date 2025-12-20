@@ -6,7 +6,7 @@ import { FinishLine } from './components/FinishLine';
 import { RaceInfo } from './components/RaceInfo';
 
 export function RacePanel() {
-  const { program, currentRoundIndex, positions, results } = useRaceStore();
+  const { program, currentRoundIndex, positions, results, countdown } = useRaceStore();
   const { t } = useTranslation();
 
   const currentRound = currentRoundIndex >= 0 ? program[currentRoundIndex] : null;
@@ -22,7 +22,6 @@ export function RacePanel() {
     return map;
   }, [currentRoundIndex, currentRound?.round]); // Recreate only when round changes
 
-  // NO SORTING - Display horses in program order
   // Each horse gets a position flag when it finishes (1, 2, 3...)
   const horsesWithData = useMemo(() => {
     if (!currentRound) {
@@ -63,7 +62,19 @@ export function RacePanel() {
     <section className="col-span-12 lg:col-span-5 flex flex-col h-full bg-[#0a0a0a] rounded-xl overflow-hidden border border-surface-highlight shadow-glow-surface relative">
       <FinishLine />
       <div className="flex-1 flex flex-col justify-center py-6 relative bg-gradient-to-r from-[#0a0a0a] via-[#111] to-[#0a0a0a]">
-        {/* Render horses in program order - NO SORTING */}
+        {/* Countdown overlay */}
+        {countdown !== null && (
+          <div className="absolute inset-0 flex items-center justify-center z-50 bg-[#0a0a0a]/90 backdrop-blur-sm">
+            <div className="text-center">
+              <div className="text-9xl font-black text-primary mb-4 animate-pulse drop-shadow-[0_0_30px_rgba(99,102,241,0.8)]">
+                {countdown}
+              </div>
+              <div className="text-xl text-text-muted uppercase tracking-wider font-bold">
+                {t('RACE.NEXT_ROUND')}
+              </div>
+            </div>
+          </div>
+        )}
         {horsesWithData.map((item, idx) => {
           const { horse, progress, isFinished, finishPosition } = item;
           const displayPosition = finishPosition || idx + 1;

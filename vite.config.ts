@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
-import { generateHorses, generateProgram } from './src/api/mockData'
+import { generateHorses, generateProgram } from './src/mocks/mockData'
 
 // Mock API middleware plugin
 function mockApiPlugin(): Plugin {
@@ -31,13 +31,9 @@ function mockApiPlugin(): Plugin {
         if (req.url.startsWith('/api/horses') && req.method === 'GET') {
           setTimeout(async () => {
             try {
-              const url = new URL(req.url, `http://${req.headers.host}`)
-              const seedParam = url.searchParams.get('seed')
-              const seed = seedParam ? parseInt(seedParam, 10) : undefined
+              console.log('[Mock API] Generating horses')
 
-              console.log('[Mock API] Generating horses with seed:', seed)
-
-              const horses = generateHorses(seed)
+              const horses = generateHorses()
 
               console.log('[Mock API] Generated', horses.length, 'horses')
 
@@ -64,12 +60,12 @@ function mockApiPlugin(): Plugin {
             setTimeout(async () => {
               try {
                 const requestData = JSON.parse(body)
-                const { horseIds, seed } = requestData
+                const { horseIds } = requestData
 
-                console.log('[Mock API] Generating program with', horseIds.length, 'horses, seed:', seed)
+                console.log('[Mock API] Generating program with', horseIds.length, 'horses')
 
-                const allHorses = generateHorses(seed)
-                const rounds = generateProgram(horseIds, allHorses, seed)
+                const allHorses = generateHorses()
+                const rounds = generateProgram(horseIds, allHorses)
 
                 console.log('[Mock API] Generated', rounds.length, 'rounds')
 

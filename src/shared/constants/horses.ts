@@ -1,25 +1,25 @@
 // Unique color pool for horses (20 colors)
 export const COLOR_POOL = [
-  '#ef4444', // red
-  '#3b82f6', // blue
-  '#10b981', // green
-  '#f59e0b', // amber
-  '#8b5cf6', // violet
-  '#ec4899', // pink
-  '#14b8a6', // teal
-  '#06b6d4', // cyan
-  '#22c55e', // emerald
-  '#f97316', // orange
-  '#6366f1', // indigo
-  '#f43f5e', // rose
-  '#84cc16', // lime
-  '#a855f7', // purple
-  '#0ea5e9', // sky
-  '#64748b', // slate
-  '#111827', // near-black
-  '#7c3aed', // deep violet
-  '#d946ef', // fuchsia
-  '#e11d48', // crimson
+  '#38BDF8',  // sky blue
+  '#60A5FA',  // soft blue
+  '#818CF8',  // periwinkle
+  '#A78BFA',  // light purple
+  '#F472B6',  // bubblegum pink
+  '#FB7185',  // coral pink
+  '#FCA5A5',  // soft red
+  '#FDBA74',  // peach
+  '#FBBF24',  // warm yellow
+  '#FDE047',  // bright yellow
+  '#4ADE80',  // fresh green
+  '#34D399',  // mint green
+  '#2DD4BF',  // aqua
+  '#67E8F9',  // cyan
+  '#22D3EE',  // bright cyan
+  '#A3E635',  // lime
+  '#D9F99D',  // pastel lime
+  '#FCD34D',  // soft gold
+  '#FDBA8C',  // light coral
+  '#F0ABFC',  // light magenta
 ];
 
 // Horse name pool (20 fixed names)

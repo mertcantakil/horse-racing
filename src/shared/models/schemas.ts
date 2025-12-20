@@ -31,7 +31,6 @@ export type FinishOrder = z.infer<typeof FinishOrderSchema>;
 
 export const GenerateProgramRequestSchema = z.object({
   horseIds: z.array(z.number()),
-  seed: z.number().optional(),
 });
 
 export type GenerateProgramRequest = z.infer<typeof GenerateProgramRequestSchema>;
