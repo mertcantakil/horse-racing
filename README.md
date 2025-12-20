@@ -2,6 +2,8 @@
 
 Horse racing simulation frontend built with React + Vite + TypeScript + Tailwind.
 
+🌐 **Live Demo**: [https://horse-raci.web.app/](https://horse-raci.web.app/)
+
 ## Features
 
 - **20-Horse Pool**: Manage a fixed pool of 20 horses with unique colors and names
