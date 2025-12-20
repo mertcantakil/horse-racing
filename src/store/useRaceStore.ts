@@ -318,7 +318,7 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
     
     // Start countdown interval
     countdownIntervalId = setInterval(() => {
-      const { countdown: currentCountdown, raceStatus, currentRoundIndex, program } = get();
+      const { countdown: currentCountdown, currentRoundIndex, program } = get();
       
       if (currentCountdown === null || currentCountdown <= 0) {
         if (countdownIntervalId !== null) {
