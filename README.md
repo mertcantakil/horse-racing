@@ -2,7 +2,7 @@
 
 Horse racing simulation frontend built with React + Vite + TypeScript + Tailwind.
 
-🌐 **Live Demo**: [https://horse-raci.web.app/](https://horse-raci.web.app/)
+🌐 **Live Demo**: https://horse-raci.web.app/
 
 ## Features
 
