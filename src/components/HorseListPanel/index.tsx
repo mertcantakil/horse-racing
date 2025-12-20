@@ -31,7 +31,7 @@ export function HorseListPanel() {
 
   if (loading) {
     return (
-      <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col h-full overflow-hidden">
+      <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col overflow-hidden h-[350px] lg:h-auto">
         <div className="p-4 border-b border-surface-highlight flex justify-between items-center bg-surface-highlight/20">
           <div className="flex items-center gap-2">
             <div className="w-1 h-4 bg-warning rounded-full"></div>
@@ -47,7 +47,7 @@ export function HorseListPanel() {
 
   if (error) {
     return (
-      <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col h-full overflow-hidden">
+      <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col overflow-hidden h-[350px] lg:h-auto">
         <div className="p-4 border-b border-surface-highlight flex justify-between items-center bg-surface-highlight/20">
           <div className="flex items-center gap-2">
             <div className="w-1 h-4 bg-warning rounded-full"></div>
@@ -64,7 +64,7 @@ export function HorseListPanel() {
   }
 
   return (
-    <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col h-full overflow-hidden">
+    <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col overflow-hidden h-[350px] md:h-auto">
       <div className="p-4 border-b border-surface-highlight flex justify-between items-center bg-surface-highlight/20">
         <div className="flex items-center gap-2">
           <div className="w-1 h-4 bg-warning rounded-full"></div>

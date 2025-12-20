@@ -8,7 +8,7 @@ export function ResultsPanel() {
   const { t } = useTranslation();
 
   return (
-    <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col overflow-hidden">
+    <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col overflow-hidden h-[350px] lg:h-auto">
       <div className="p-3 bg-gradient-to-r from-emerald-900/20 to-transparent border-b border-emerald-900/30">
         <h2 className="font-bold text-emerald-400 text-sm text-center tracking-wide uppercase text-[11px]">
           {t('RESULTS.TITLE')}

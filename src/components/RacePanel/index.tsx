@@ -50,7 +50,7 @@ export function RacePanel() {
 
   if (!currentRound) {
     return (
-      <section className="col-span-12 lg:col-span-5 flex flex-col h-full bg-[#0a0a0a] rounded-xl overflow-hidden border border-surface-highlight shadow-glow-surface relative">
+      <section className="col-span-12 lg:col-span-5 flex flex-col bg-[#0a0a0a] rounded-xl overflow-hidden border border-surface-highlight shadow-glow-surface relative h-[350px] lg:h-auto">
         <div className="flex-1 flex items-center justify-center text-text-muted">
           <p>{t('RACE.NO_ACTIVE')}</p>
         </div>
@@ -59,7 +59,7 @@ export function RacePanel() {
   }
 
   return (
-    <section className="col-span-12 lg:col-span-5 flex flex-col h-full bg-[#0a0a0a] rounded-xl overflow-hidden border border-surface-highlight shadow-glow-surface relative">
+    <section className="col-span-12 lg:col-span-5 flex flex-col bg-[#0a0a0a] rounded-xl overflow-hidden border border-surface-highlight shadow-glow-surface relative h-[350px] lg:h-auto">
       <FinishLine />
       <div className="flex-1 flex flex-col justify-center py-6 relative bg-gradient-to-r from-[#0a0a0a] via-[#111] to-[#0a0a0a]">
         {/* Countdown overlay */}

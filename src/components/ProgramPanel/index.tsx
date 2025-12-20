@@ -9,7 +9,7 @@ export function ProgramPanel() {
   const { t } = useTranslation();
 
   return (
-    <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col overflow-hidden">
+    <div className="bg-surface rounded-xl shadow-glow-surface border border-surface-highlight flex flex-col overflow-hidden h-[350px] lg:h-auto">
       <div className="p-3 bg-gradient-to-r from-blue-900/20 to-transparent border-b border-blue-900/30 flex items-center justify-center">
         <h2 className="font-bold text-blue-400 text-sm text-center tracking-wide uppercase text-[11px]">
           {t('PROGRAM.TITLE')}
