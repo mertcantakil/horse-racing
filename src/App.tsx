@@ -10,14 +10,14 @@ function App() {
 
   return (
     <div className="bg-page text-text-main font-sans h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white">
-      <header className="h-16 bg-surface/80 backdrop-blur-md border-b border-surface-highlight flex items-center justify-between px-6 shadow-lg z-20 shrink-0">
-        <div className="flex items-center gap-4">
-          <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-2 rounded-lg shadow-glow-sm">
-            <i className="fa-solid fa-horse-head text-lg"></i>
+      <header className="h-16 bg-surface/80 backdrop-blur-md border-b border-surface-highlight flex items-center justify-between px-2 sm:px-4 md:px-6 shadow-lg z-20 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0">
+          <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-1.5 sm:p-2 rounded-lg shadow-glow-sm shrink-0">
+            <i className="fa-solid fa-horse-head text-sm sm:text-base md:text-lg"></i>
           </div>
-          <div>
-            <h1 className="text-lg font-bold tracking-tight text-white">{t('APP.TITLE')}</h1>
-            <p className="text-[10px] text-text-muted uppercase tracking-wider font-semibold">
+          <div className="hidden sm:block min-w-0">
+            <h1 className="text-sm sm:text-base md:text-lg font-bold tracking-tight text-white truncate">{t('APP.TITLE')}</h1>
+            <p className="text-[9px] sm:text-[10px] text-text-muted uppercase tracking-wider font-semibold">
               {t('APP.SUBTITLE')}
             </p>
           </div>

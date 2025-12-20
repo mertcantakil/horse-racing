@@ -19,7 +19,7 @@ export function Button({
   title,
   icon,
 }: ButtonProps) {
-  const baseClasses = 'px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200';
+  const baseClasses = 'px-2 sm:px-3 md:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold rounded-lg transition-all duration-200 whitespace-nowrap';
   
   const variantClasses = {
     primary: 'text-white bg-primary hover:bg-primary/80',

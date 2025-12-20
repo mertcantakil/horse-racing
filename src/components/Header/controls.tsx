@@ -22,7 +22,7 @@ export function Controls() {
   };
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-1 sm:gap-2 md:gap-3 flex-wrap sm:flex-nowrap">
       {canStart && <RaceButton type="start" onClick={startRace} />}
       {canPause && <RaceButton type="pause" onClick={pauseRace} />}
       {canResume && <RaceButton type="resume" onClick={resumeRace} />}
