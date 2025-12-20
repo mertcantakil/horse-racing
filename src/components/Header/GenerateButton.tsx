@@ -25,8 +25,7 @@ export function GenerateButton({ onClick, disabled, loading, hasHorses }: Genera
       title={title}
       className="px-2 sm:px-3 md:px-4"
     >
-      <span className="hidden sm:inline">{loading ? t('CONTROLS.GENERATE') + '...' : t('CONTROLS.GENERATE')}</span>
-      <span className="sm:hidden">{loading ? '...' : t('CONTROLS.GENERATE').charAt(0)}</span>
+      {loading ? t('CONTROLS.GENERATE') + '...' : t('CONTROLS.GENERATE')}
     </Button>
   );
 }

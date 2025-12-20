@@ -15,9 +15,9 @@ function App() {
           <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-1.5 sm:p-2 rounded-lg shadow-glow-sm shrink-0">
             <i className="fa-solid fa-horse-head text-sm sm:text-base md:text-lg"></i>
           </div>
-          <div className="hidden sm:block min-w-0">
-            <h1 className="text-sm sm:text-base md:text-lg font-bold tracking-tight text-white truncate">{t('APP.TITLE')}</h1>
-            <p className="text-[9px] sm:text-[10px] text-text-muted uppercase tracking-wider font-semibold">
+          <div className="min-w-0">
+            <h1 className="text-xs sm:text-sm md:text-base lg:text-lg font-bold tracking-tight text-white truncate">{t('APP.TITLE')}</h1>
+            <p className="text-[8px] sm:text-[9px] md:text-[10px] text-text-muted uppercase tracking-wider font-semibold">
               {t('APP.SUBTITLE')}
             </p>
           </div>
