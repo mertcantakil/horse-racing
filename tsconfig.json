@@ -28,7 +28,6 @@
     "**/*.test.tsx",
     "**/__tests__/**",
     "**/*.d.ts"
-  ],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  ]
 }
 

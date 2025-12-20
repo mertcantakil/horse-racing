@@ -1,17 +1,23 @@
 {
   "compilerOptions": {
-    "composite": true,
+    "composite": false,
     "skipLibCheck": true,
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "types": ["node"],
-    "lib": ["ESNext"]
+    "lib": ["ESNext"],
+    "noEmit": true
   },
   "include": [
     "vite.config.ts",
     "src/api/**/*.ts",
-    "src/shared/**/*.ts"
-, "src/mocks/mockData.ts"  ]
+    "src/shared/**/*.ts",
+    "src/mocks/mockData.ts"
+  ],
+  "exclude": [
+    "**/*.test.ts",
+    "**/__tests__/**"
+  ]
 }
 
