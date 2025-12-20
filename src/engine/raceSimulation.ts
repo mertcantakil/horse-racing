@@ -1,4 +1,5 @@
-import type { Horse, FinishOrder } from '../domain/types';
+import type { Horse, FinishOrder } from '../shared/models/schemas';
+import { TICK_INTERVAL_MS, targetDurationSeconds, RACE_CONFIG } from '../shared/constants/race';
 
 export interface RaceState {
   positions: Record<number, number>; // horseId -> progress (0-1)
@@ -6,20 +7,9 @@ export interface RaceState {
   isComplete: boolean;
 }
 
-// Speed tuning: target duration scales by distance (1200m: 6s, +1s per +200m)
-const TICK_INTERVAL_MS = 33; // ~30 fps
-
-function targetDurationSeconds(distance: number): number {
-  // 1200m -> 6s, +1s per +200m up to 2200m -> 11s
-  // Formula: 6 + (distance - 1200) / 200
-  const extra = Math.max(0, distance - 1200) / 200;
-  return 6 + extra;
-}
-
 export class RaceSimulation {
   private state: RaceState;
   private horses: Horse[];
-  private distance: number;
   private baseTickProgress: number;
   private tickTimeout: number | null = null;
   private onUpdate: (state: RaceState) => void;
@@ -33,7 +23,6 @@ export class RaceSimulation {
     onFinish: (finishOrder: FinishOrder[]) => void,
   ) {
     this.horses = horses;
-    this.distance = distance;
     this.onUpdate = onUpdate;
     this.onFinish = onFinish;
     const targetSeconds = targetDurationSeconds(distance);
@@ -79,8 +68,15 @@ export class RaceSimulation {
       return;
     }
 
+    // Shuffle horses array each tick to prevent order bias
+    // This ensures no horse has an advantage from being processed first
+    const shuffledHorses = [...this.horses].sort(() => Math.random() - 0.5);
+
+    // Track newly finished horses this tick
+    const newlyFinished: Array<{ horseId: number; horseName: string; horseColor: string; progress: number }> = [];
+
     // Update positions for unfinished horses
-    this.horses.forEach((horse) => {
+    shuffledHorses.forEach((horse) => {
       if (this.state.finished.some((f) => f.horseId === horse.id)) {
         return; // Already finished
       }
@@ -99,14 +95,38 @@ export class RaceSimulation {
       this.state.positions[horse.id] = newPos;
 
       // Check if finished
-      if (newPos >= 1.0 && this.state.finished.length < 10) {
+      if (newPos >= 1.0 && this.state.finished.length < RACE_CONFIG.HORSES_PER_ROUND) {
+        const alreadyFinished = this.state.finished.some((f) => f.horseId === horse.id);
+        if (!alreadyFinished) {
+          newlyFinished.push({
+            horseId: horse.id,
+            horseName: horse.name,
+            horseColor: horse.color,
+            progress: newPos,
+          });
+        }
+      }
+    });
+
+    // Sort newly finished horses by progress (highest first) to determine finish order
+    // This ensures correct ordering when multiple horses finish in the same tick
+    newlyFinished.sort((a, b) => b.progress - a.progress);
+
+    // Add newly finished horses to finished array with correct positions
+    // Call onFinish callback for each newly finished horse (incremental update)
+    newlyFinished.forEach((finish) => {
+      if (this.state.finished.length < RACE_CONFIG.HORSES_PER_ROUND) {
         const position = this.state.finished.length + 1;
-        this.state.finished.push({
+        const finishOrder: FinishOrder = {
           position,
-          horseId: horse.id,
-          horseName: horse.name,
-          horseColor: horse.color,
-        });
+          horseId: finish.horseId,
+          horseName: finish.horseName,
+          horseColor: finish.horseColor,
+        };
+        this.state.finished.push(finishOrder);
+        
+        // Notify that a horse finished (incremental update with position flag)
+        this.onFinish([...this.state.finished]);
       }
     });
 
@@ -114,9 +134,10 @@ export class RaceSimulation {
     this.onUpdate({ ...this.state });
 
     // Check if race is complete
-    if (this.state.finished.length >= 10) {
+    if (this.state.finished.length >= RACE_CONFIG.HORSES_PER_ROUND) {
       this.state.isComplete = true;
       this.stop();
+      // Final callback with all finished horses
       this.onFinish([...this.state.finished]);
       return;
     }

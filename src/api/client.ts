@@ -1,4 +1,4 @@
-import type { Horse, Round, GenerateProgramRequest } from '../domain/types';
+import type { Horse, Round, GenerateProgramRequest } from '../shared/models/schemas';
 
 const API_BASE = '/api';
 const FETCH_TIMEOUT = 10000; // 10 seconds

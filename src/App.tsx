@@ -1,7 +1,7 @@
 import { HorseListPanel } from './components/HorseListPanel';
 import { ProgramPanel } from './components/ProgramPanel';
-import { RaceTrack } from './components/RaceTrack';
-import { Controls } from './components/Controls';
+import { RacePanel } from './components/RacePanel';
+import { Controls } from './components/Header/controls';
 import { ResultsPanel } from './components/ResultsPanel';
 import { useTranslation } from './i18n/useTranslation';
 
@@ -29,7 +29,7 @@ function App() {
         <aside className="col-span-12 lg:col-span-3 flex flex-col gap-4 min-h-0 h-full">
           <HorseListPanel />
         </aside>
-        <RaceTrack />
+        <RacePanel />
         <aside className="col-span-12 lg:col-span-4 flex flex-col h-full min-h-0 gap-6">
           <div className="flex-1 grid grid-cols-2 gap-4 h-full overflow-hidden">
             <ProgramPanel />

@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// Zod schemas for runtime validation
+// Types are inferred from schemas (single source of truth)
+
 export const HorseSchema = z.object({
   id: z.number(),
   name: z.string(),
@@ -26,11 +29,10 @@ export const FinishOrderSchema = z.object({
 
 export type FinishOrder = z.infer<typeof FinishOrderSchema>;
 
-export type RaceStatus = 'idle' | 'running' | 'paused' | 'finished';
-
 export const GenerateProgramRequestSchema = z.object({
   horseIds: z.array(z.number()),
   seed: z.number().optional(),
 });
 
 export type GenerateProgramRequest = z.infer<typeof GenerateProgramRequestSchema>;
+

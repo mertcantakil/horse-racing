@@ -100,7 +100,7 @@ Zustand store (`src/store/useRaceStore.ts`) manages:
 
 ## TypeScript
 
-Strict mode enabled. All types live in `src/domain/types.ts` and are validated with Zod.
+Strict mode enabled. Types are defined in `src/shared/models/schemas.ts` (with Zod validation) and `src/shared/models/types.ts` (type-only definitions).
 
 ## License
 

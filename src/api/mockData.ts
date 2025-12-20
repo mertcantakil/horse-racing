@@ -1,70 +1,7 @@
-import type { Horse, Round, GenerateProgramRequest } from '../domain/types';
-
-// Seeded random number generator
-class SeededRandom {
-  private seed: number;
-
-  constructor(seed: number) {
-    this.seed = seed;
-  }
-
-  next(): number {
-    this.seed = (this.seed * 9301 + 49297) % 233280;
-    return this.seed / 233280;
-  }
-
-  nextInt(min: number, max: number): number {
-    return Math.floor(this.next() * (max - min + 1)) + min;
-  }
-}
-
-// Unique color pool
-const COLOR_POOL = [
-  '#ef4444', // red
-  '#3b82f6', // blue
-  '#10b981', // green
-  '#f59e0b', // amber
-  '#8b5cf6', // violet
-  '#ec4899', // pink
-  '#14b8a6', // teal
-  '#06b6d4', // cyan
-  '#22c55e', // emerald
-  '#f97316', // orange
-  '#6366f1', // indigo
-  '#f43f5e', // rose
-  '#84cc16', // lime
-  '#a855f7', // purple
-  '#0ea5e9', // sky
-  '#64748b', // slate
-  '#111827', // near-black
-  '#7c3aed', // deep violet
-  '#d946ef', // fuchsia
-  '#e11d48', // crimson
-];
-
-// Horse name pool (20 fixed names)
-const HORSE_NAMES = [
-  'Bold Pilot',
-  'Karayel',
-  'Turbo',
-  'Şahbatur',
-  'Yıldırımhan',
-  'Kral Yolu',
-  'Asilbey',
-  'Altınok',
-  'Demirkır',
-  'Uluçınar',
-  'Gökhan',
-  'Hızlıtay',
-  'Cesur Yürek',
-  'Kara Şimşek',
-  'Dorukhan',
-  'Akasya',
-  'Fırtına Vadisi',
-  'Şehzade',
-  'Mavi Ateş',
-  'Kayı Beyi',
-];
+import type { Horse, Round, GenerateProgramRequest } from '../shared/models/schemas';
+import { SeededRandom } from '../shared/utils/random';
+import { COLOR_POOL, HORSE_NAMES } from '../shared/constants/horses';
+import { RACE_DISTANCES, RACE_CONFIG } from '../shared/constants/race';
 
 export function generateHorses(seed?: number): Horse[] {
   const random =
@@ -79,7 +16,7 @@ export function generateHorses(seed?: number): Horse[] {
   const usedNames = new Set<string>();
   const horses: Horse[] = [];
 
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < RACE_CONFIG.TOTAL_HORSES; i++) {
     let color: string;
     let colorIndex: number;
     do {
@@ -96,7 +33,7 @@ export function generateHorses(seed?: number): Horse[] {
     } while (usedNames.has(name));
     usedNames.add(name);
 
-    const condition = random.nextInt(1, 100);
+    const condition = random.nextInt(RACE_CONFIG.MIN_CONDITION, RACE_CONFIG.MAX_CONDITION);
 
     horses.push({
       id: i + 1,
@@ -118,16 +55,15 @@ export function generateProgram(horseIds: number[], allHorses: Horse[], seed?: n
           nextInt: (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min,
         };
 
-  const distances = [1200, 1400, 1600, 1800, 2000, 2200];
   const rounds: Round[] = [];
 
-  for (let roundNum = 1; roundNum <= 6; roundNum++) {
-    // Select 10 random horses from the pool
+  for (let roundNum = 1; roundNum <= RACE_CONFIG.TOTAL_ROUNDS; roundNum++) {
+    // Select random horses from the pool
     const availableHorses = allHorses.filter((h) => horseIds.includes(h.id));
     const selectedHorses: Horse[] = [];
     const selectedIndices = new Set<number>();
 
-    while (selectedHorses.length < 10 && selectedHorses.length < availableHorses.length) {
+    while (selectedHorses.length < RACE_CONFIG.HORSES_PER_ROUND && selectedHorses.length < availableHorses.length) {
       const index = random.nextInt(0, availableHorses.length - 1);
       if (!selectedIndices.has(index)) {
         selectedIndices.add(index);
@@ -137,7 +73,7 @@ export function generateProgram(horseIds: number[], allHorses: Horse[], seed?: n
 
     rounds.push({
       round: roundNum,
-      distance: distances[roundNum - 1],
+      distance: RACE_DISTANCES[roundNum - 1],
       horses: selectedHorses,
     });
   }

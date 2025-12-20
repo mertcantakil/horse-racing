@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { useRaceStore } from '../store/useRaceStore';
-import { useTranslation } from '../i18n/useTranslation';
+import { useRaceStore } from '../../store/useRaceStore';
+import { useTranslation } from '../../i18n/useTranslation';
+import { getConditionColor } from '../../shared/constants/colors';
 
 export function HorseListPanel() {
   const { horses, loading, error, fetchHorses } = useRaceStore();
@@ -21,19 +22,13 @@ export function HorseListPanel() {
         console.error('Failed to fetch horses:', err);
         hasFetchedRef.current = false; // Error case, try again
       });
-    }, 300);
+    }, 100);
 
     return () => {
       clearTimeout(timeoutId);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // Run only on mount
-
-  const getConditionColor = (condition: number) => {
-    if (condition >= 80) return 'text-emerald-400';
-    if (condition >= 60) return 'text-yellow-400';
-    return 'text-yellow-500';
-  };
 
   if (loading) {
     return (
@@ -117,3 +112,4 @@ export function HorseListPanel() {
     </div>
   );
 }
+

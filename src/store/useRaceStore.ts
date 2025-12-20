@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import type { Horse, Round, RaceStatus, FinishOrder } from '../domain/types';
+import type { Horse, Round, FinishOrder } from '../shared/models/schemas';
+import type { RaceStatus } from '../shared/models/types';
 import {
   fetchHorses as apiFetchHorses,
   generateProgram as apiGenerateProgram,
@@ -254,46 +255,51 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
       return;
     }
 
-    // Stop simulation immediately when round finishes
-    if (simulation) {
+    const roundNumber = currentRoundIndex + 1;
+    const isFinalFinish = finishOrder.length === 10;
+
+    // Stop simulation only when all horses finished
+    if (isFinalFinish && simulation) {
       simulation.stop();
     }
 
-    const roundNumber = currentRoundIndex + 1;
-
-    // Lock positions for finished horses at 100% (1.0)
+    // Lock positions for newly finished horses at 100% (1.0)
     const finishedPositions: Record<number, number> = {};
     finishOrder.forEach((finish) => {
       finishedPositions[finish.horseId] = 1.0;
     });
 
+    // Update results incrementally - each horse gets position flag (1, 2, 3...)
     set((state) => ({
       results: {
         ...state.results,
-        [roundNumber]: finishOrder,
+        [roundNumber]: finishOrder, // Contains all finished horses with position flags
       },
       // Merge finished positions with current positions (finished horses locked at 1.0)
       positions: {
         ...state.positions,
         ...finishedPositions,
       },
-      raceStatus: 'idle' as RaceStatus, // Round finished, return to idle
+      // Only set to idle when race is completely finished
+      raceStatus: isFinalFinish ? ('idle' as RaceStatus) : state.raceStatus,
     }));
 
-    // Check if there are more rounds
-    if (currentRoundIndex < program.length - 1) {
-      // Auto-start next round after a short delay
-      setTimeout(() => {
-        const { raceStatus: currentStatus, currentRoundIndex: currentIdx } = get();
-        // Sadece idle durumundaysa devam et
-        if (currentStatus === 'idle' && currentIdx === currentRoundIndex) {
-          set({ currentRoundIndex: currentRoundIndex + 1, positions: {} });
-          get().startRace();
-        }
-      }, 2000);
-    } else {
-      // All rounds finished
-      set({ raceStatus: 'finished' });
+    // Check if race is complete and there are more rounds
+    if (isFinalFinish) {
+      if (currentRoundIndex < program.length - 1) {
+        // Auto-start next round after a short delay
+        setTimeout(() => {
+          const { raceStatus: currentStatus, currentRoundIndex: currentIdx } = get();
+          // Sadece idle durumundaysa devam et
+          if (currentStatus === 'idle' && currentIdx === currentRoundIndex) {
+            set({ currentRoundIndex: currentRoundIndex + 1, positions: {} });
+            get().startRace();
+          }
+        }, 2000);
+      } else {
+        // All rounds finished
+        set({ raceStatus: 'finished' });
+      }
     }
   },
 }));

@@ -10,8 +10,8 @@
   },
   "include": [
     "vite.config.ts",
-    "src/api/mockData.ts",
-    "src/domain/**/*.ts"
+    "src/api/**/*.ts",
+    "src/shared/**/*.ts"
   ]
 }
 
